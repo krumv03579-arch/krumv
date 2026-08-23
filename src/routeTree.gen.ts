@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as ChartRouteImport } from './routes/chart'
 import { Route as FanclubRouteImport } from './routes/fanclub'
@@ -21,6 +22,18 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as WarehouseRouteImport } from './routes/warehouse'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminClaimsRouteImport } from './routes/admin.claims'
+import { Route as AdminInboundRouteImport } from './routes/admin.inbound'
+import { Route as AdminMembersRouteImport } from './routes/admin.members'
+import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
+import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
+import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminShipmentsRouteImport } from './routes/admin.shipments'
+import { Route as AdminStatsRouteImport } from './routes/admin.stats'
+import { Route as AdminStoresRouteImport } from './routes/admin.stores'
+import { Route as AdminSupportRouteImport } from './routes/admin.support'
 import { Route as ArtistsIndexRouteImport } from './routes/artists.index'
 import { Route as ArtistsArtistIdRouteImport } from './routes/artists.$artistId'
 import { Route as FeedIndexRouteImport } from './routes/feed.index'
@@ -29,6 +42,11 @@ import { Route as FeedPostIdRouteImport } from './routes/feed.$postId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArtistsRoute = ArtistsRouteImport.update({
@@ -86,6 +104,66 @@ const WarehouseRoute = WarehouseRouteImport.update({
   path: '/warehouse',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminClaimsRoute = AdminClaimsRouteImport.update({
+  id: '/claims',
+  path: '/claims',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInboundRoute = AdminInboundRouteImport.update({
+  id: '/inbound',
+  path: '/inbound',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMembersRoute = AdminMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPromotionsRoute = AdminPromotionsRouteImport.update({
+  id: '/promotions',
+  path: '/promotions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminShipmentsRoute = AdminShipmentsRouteImport.update({
+  id: '/shipments',
+  path: '/shipments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStatsRoute = AdminStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStoresRoute = AdminStoresRouteImport.update({
+  id: '/stores',
+  path: '/stores',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSupportRoute = AdminSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ArtistsIndexRoute = ArtistsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -109,6 +187,7 @@ const FeedPostIdRoute = FeedPostIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/artists': typeof ArtistsRouteWithChildren
   '/chart': typeof ChartRoute
   '/fanclub': typeof FanclubRoute
@@ -120,8 +199,20 @@ export interface FileRoutesByFullPath {
   '/store': typeof StoreRoute
   '/support': typeof SupportRoute
   '/warehouse': typeof WarehouseRoute
+  '/admin/claims': typeof AdminClaimsRoute
+  '/admin/inbound': typeof AdminInboundRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/shipments': typeof AdminShipmentsRoute
+  '/admin/stats': typeof AdminStatsRoute
+  '/admin/stores': typeof AdminStoresRoute
+  '/admin/support': typeof AdminSupportRoute
   '/artists/$artistId': typeof ArtistsArtistIdRoute
   '/feed/$postId': typeof FeedPostIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
   '/feed/': typeof FeedIndexRoute
 }
@@ -136,14 +227,27 @@ export interface FileRoutesByTo {
   '/store': typeof StoreRoute
   '/support': typeof SupportRoute
   '/warehouse': typeof WarehouseRoute
+  '/admin/claims': typeof AdminClaimsRoute
+  '/admin/inbound': typeof AdminInboundRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/shipments': typeof AdminShipmentsRoute
+  '/admin/stats': typeof AdminStatsRoute
+  '/admin/stores': typeof AdminStoresRoute
+  '/admin/support': typeof AdminSupportRoute
   '/artists/$artistId': typeof ArtistsArtistIdRoute
   '/feed/$postId': typeof FeedPostIdRoute
+  '/admin': typeof AdminIndexRoute
   '/artists': typeof ArtistsIndexRoute
   '/feed': typeof FeedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/artists': typeof ArtistsRouteWithChildren
   '/chart': typeof ChartRoute
   '/fanclub': typeof FanclubRoute
@@ -155,8 +259,20 @@ export interface FileRoutesById {
   '/store': typeof StoreRoute
   '/support': typeof SupportRoute
   '/warehouse': typeof WarehouseRoute
+  '/admin/claims': typeof AdminClaimsRoute
+  '/admin/inbound': typeof AdminInboundRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/shipments': typeof AdminShipmentsRoute
+  '/admin/stats': typeof AdminStatsRoute
+  '/admin/stores': typeof AdminStoresRoute
+  '/admin/support': typeof AdminSupportRoute
   '/artists/$artistId': typeof ArtistsArtistIdRoute
   '/feed/$postId': typeof FeedPostIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
   '/feed/': typeof FeedIndexRoute
 }
@@ -164,6 +280,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/artists'
     | '/chart'
     | '/fanclub'
@@ -175,8 +292,20 @@ export interface FileRouteTypes {
     | '/store'
     | '/support'
     | '/warehouse'
+    | '/admin/claims'
+    | '/admin/inbound'
+    | '/admin/members'
+    | '/admin/payments'
+    | '/admin/promotions'
+    | '/admin/requests'
+    | '/admin/settings'
+    | '/admin/shipments'
+    | '/admin/stats'
+    | '/admin/stores'
+    | '/admin/support'
     | '/artists/$artistId'
     | '/feed/$postId'
+    | '/admin/'
     | '/artists/'
     | '/feed/'
   fileRoutesByTo: FileRoutesByTo
@@ -191,13 +320,26 @@ export interface FileRouteTypes {
     | '/store'
     | '/support'
     | '/warehouse'
+    | '/admin/claims'
+    | '/admin/inbound'
+    | '/admin/members'
+    | '/admin/payments'
+    | '/admin/promotions'
+    | '/admin/requests'
+    | '/admin/settings'
+    | '/admin/shipments'
+    | '/admin/stats'
+    | '/admin/stores'
+    | '/admin/support'
     | '/artists/$artistId'
     | '/feed/$postId'
+    | '/admin'
     | '/artists'
     | '/feed'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/artists'
     | '/chart'
     | '/fanclub'
@@ -209,14 +351,27 @@ export interface FileRouteTypes {
     | '/store'
     | '/support'
     | '/warehouse'
+    | '/admin/claims'
+    | '/admin/inbound'
+    | '/admin/members'
+    | '/admin/payments'
+    | '/admin/promotions'
+    | '/admin/requests'
+    | '/admin/settings'
+    | '/admin/shipments'
+    | '/admin/stats'
+    | '/admin/stores'
+    | '/admin/support'
     | '/artists/$artistId'
     | '/feed/$postId'
+    | '/admin/'
     | '/artists/'
     | '/feed/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ArtistsRoute: typeof ArtistsRouteWithChildren
   ChartRoute: typeof ChartRoute
   FanclubRoute: typeof FanclubRoute
@@ -237,6 +392,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/artists': {
@@ -316,6 +478,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WarehouseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/claims': {
+      id: '/admin/claims'
+      path: '/claims'
+      fullPath: '/admin/claims'
+      preLoaderRoute: typeof AdminClaimsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/inbound': {
+      id: '/admin/inbound'
+      path: '/inbound'
+      fullPath: '/admin/inbound'
+      preLoaderRoute: typeof AdminInboundRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/members': {
+      id: '/admin/members'
+      path: '/members'
+      fullPath: '/admin/members'
+      preLoaderRoute: typeof AdminMembersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/payments': {
+      id: '/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminPaymentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/promotions': {
+      id: '/admin/promotions'
+      path: '/promotions'
+      fullPath: '/admin/promotions'
+      preLoaderRoute: typeof AdminPromotionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/shipments': {
+      id: '/admin/shipments'
+      path: '/shipments'
+      fullPath: '/admin/shipments'
+      preLoaderRoute: typeof AdminShipmentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/stats': {
+      id: '/admin/stats'
+      path: '/stats'
+      fullPath: '/admin/stats'
+      preLoaderRoute: typeof AdminStatsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/stores': {
+      id: '/admin/stores'
+      path: '/stores'
+      fullPath: '/admin/stores'
+      preLoaderRoute: typeof AdminStoresRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/support': {
+      id: '/admin/support'
+      path: '/support'
+      fullPath: '/admin/support'
+      preLoaderRoute: typeof AdminSupportRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/artists/': {
       id: '/artists/'
       path: '/'
@@ -347,6 +593,38 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminClaimsRoute: typeof AdminClaimsRoute
+  AdminInboundRoute: typeof AdminInboundRoute
+  AdminMembersRoute: typeof AdminMembersRoute
+  AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminPromotionsRoute: typeof AdminPromotionsRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminShipmentsRoute: typeof AdminShipmentsRoute
+  AdminStatsRoute: typeof AdminStatsRoute
+  AdminStoresRoute: typeof AdminStoresRoute
+  AdminSupportRoute: typeof AdminSupportRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminClaimsRoute: AdminClaimsRoute,
+  AdminInboundRoute: AdminInboundRoute,
+  AdminMembersRoute: AdminMembersRoute,
+  AdminPaymentsRoute: AdminPaymentsRoute,
+  AdminPromotionsRoute: AdminPromotionsRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminShipmentsRoute: AdminShipmentsRoute,
+  AdminStatsRoute: AdminStatsRoute,
+  AdminStoresRoute: AdminStoresRoute,
+  AdminSupportRoute: AdminSupportRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface ArtistsRouteChildren {
   ArtistsArtistIdRoute: typeof ArtistsArtistIdRoute
   ArtistsIndexRoute: typeof ArtistsIndexRoute
@@ -374,6 +652,7 @@ const FeedRouteWithChildren = FeedRoute._addFileChildren(FeedRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   ArtistsRoute: ArtistsRouteWithChildren,
   ChartRoute: ChartRoute,
   FanclubRoute: FanclubRoute,
