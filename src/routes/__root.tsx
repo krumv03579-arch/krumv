@@ -130,9 +130,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  // The admin console brings its own sidebar/topbar chrome.
-  const isAdmin = useRouterState({
-    select: (state) => state.location.pathname.startsWith("/admin"),
+  // The admin console and the platform layout sample bring their own chrome.
+  const hasOwnChrome = useRouterState({
+    select: (state) =>
+      state.location.pathname.startsWith("/admin") ||
+      state.location.pathname.startsWith("/platform"),
   });
 
   return (
@@ -141,12 +143,12 @@ function RootComponent() {
         <ActivityProvider>
           <SearchProvider>
             <div className="flex min-h-screen flex-col bg-background font-sans">
-              {!isAdmin && <SiteHeader />}
+              {!hasOwnChrome && <SiteHeader />}
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
               <div className="flex-1">
                 <Outlet />
               </div>
-              {!isAdmin && <SiteFooter />}
+              {!hasOwnChrome && <SiteFooter />}
             </div>
             <Toaster position="bottom-center" />
           </SearchProvider>
