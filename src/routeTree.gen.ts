@@ -17,6 +17,7 @@ import { Route as FanclubRouteImport } from './routes/fanclub'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as ServiceRouteImport } from './routes/service'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StoreRouteImport } from './routes/store'
@@ -77,6 +78,11 @@ const LoginRoute = LoginRouteImport.update({
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformRoute = PlatformRouteImport.update({
+  id: '/platform',
+  path: '/platform',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceRoute = ServiceRouteImport.update({
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/feed': typeof FeedRouteWithChildren
   '/login': typeof LoginRoute
   '/me': typeof MeRoute
+  '/platform': typeof PlatformRoute
   '/service': typeof ServiceRoute
   '/signup': typeof SignupRoute
   '/store': typeof StoreRoute
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/fanclub': typeof FanclubRoute
   '/login': typeof LoginRoute
   '/me': typeof MeRoute
+  '/platform': typeof PlatformRoute
   '/service': typeof ServiceRoute
   '/signup': typeof SignupRoute
   '/store': typeof StoreRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/feed': typeof FeedRouteWithChildren
   '/login': typeof LoginRoute
   '/me': typeof MeRoute
+  '/platform': typeof PlatformRoute
   '/service': typeof ServiceRoute
   '/signup': typeof SignupRoute
   '/store': typeof StoreRoute
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/feed'
     | '/login'
     | '/me'
+    | '/platform'
     | '/service'
     | '/signup'
     | '/store'
@@ -315,6 +325,7 @@ export interface FileRouteTypes {
     | '/fanclub'
     | '/login'
     | '/me'
+    | '/platform'
     | '/service'
     | '/signup'
     | '/store'
@@ -346,6 +357,7 @@ export interface FileRouteTypes {
     | '/feed'
     | '/login'
     | '/me'
+    | '/platform'
     | '/service'
     | '/signup'
     | '/store'
@@ -378,6 +390,7 @@ export interface RootRouteChildren {
   FeedRoute: typeof FeedRouteWithChildren
   LoginRoute: typeof LoginRoute
   MeRoute: typeof MeRoute
+  PlatformRoute: typeof PlatformRoute
   ServiceRoute: typeof ServiceRoute
   SignupRoute: typeof SignupRoute
   StoreRoute: typeof StoreRoute
@@ -441,6 +454,13 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform': {
+      id: '/platform'
+      path: '/platform'
+      fullPath: '/platform'
+      preLoaderRoute: typeof PlatformRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/service': {
@@ -659,6 +679,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedRoute: FeedRouteWithChildren,
   LoginRoute: LoginRoute,
   MeRoute: MeRoute,
+  PlatformRoute: PlatformRoute,
   ServiceRoute: ServiceRoute,
   SignupRoute: SignupRoute,
   StoreRoute: StoreRoute,
