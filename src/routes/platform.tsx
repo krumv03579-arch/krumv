@@ -117,6 +117,15 @@ const CATEGORIES = [
   "취미·문화",
 ] as const;
 
+const COMPANY = {
+  name: "Deluxta Inc.",
+  ceo: "김동준",
+  address: "서울특별시 금천구 가산디지털2로 98 롯데IT캐슬 2동 1107호 (H029)",
+  postalCode: "08506",
+  businessNumber: "475-04-03102",
+  mailOrderNumber: "2026-서울금천-1234",
+} as const;
+
 const FOOTER_LINKS = [
   { title: "서비스정책", items: ["이용약관", "개인정보 처리방침", "환불규정"] },
   { title: "고객지원", items: ["문의하기", "공지사항", "FAQ"] },
@@ -391,11 +400,14 @@ function PlatformPage() {
           </div>
 
           <div className="space-y-1.5 text-xs leading-relaxed text-zinc-500 lg:border-l lg:border-zinc-200 lg:pl-10">
-            <p>통신판매업 신고번호 : 0000-서울○○-00000</p>
-            <p>상호 : (주)○○ | 대표자명 : ○○○</p>
-            <p>사업자등록번호 : 000-00-00000</p>
-            <p>주소 : 서울특별시 ○○구 ○○로 00, 0층</p>
-            <p>고객센터 : 0000-0000 | help@example.com</p>
+            <p>통신판매업 신고번호 : {COMPANY.mailOrderNumber}</p>
+            <p>
+              상호 : {COMPANY.name} | 대표자명 : {COMPANY.ceo}
+            </p>
+            <p>사업자등록번호 : {COMPANY.businessNumber}</p>
+            <p>
+              주소 : {COMPANY.address} 우편번호 {COMPANY.postalCode}
+            </p>
             <p className="pt-3">
               본 사이트는 통신판매중개자로서 거래 당사자가 아니며, 튜터가 등록한
               상품정보 및 거래 등에 관한 의무와 책임을 지지 않습니다.
